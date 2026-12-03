@@ -2,6 +2,12 @@
 
 OnlyNotes is a full-stack community platform designed for students to upload, share, and discover academic notes. It features a gamified experience where users earn ranks based on community engagement and a real-time global study room for collaboration.
 
+## 🌐 Live Demo
+
+**[Visit OnlyNotes](https://onlynotes.alwaysdata.net)**
+
+The application is deployed on Alwaysdata and can be accessed directly in your browser without any local setup.
+
 🚀 Features
 
 🎓 For Students
