@@ -80,7 +80,12 @@
                     tags.forEach((tag, index) => {
                         const chip = document.createElement('span');
                         chip.className = 'chip';
-                        chip.innerHTML = `${tag} <button type="button" onclick="removeTag(${index})">&times;</button>`;
+                        chip.textContent = tag + ' ';
+                        const remove = document.createElement('button');
+                        remove.type = 'button';
+                        remove.textContent = '?';
+                        remove.addEventListener('click', () => removeTag(index));
+                        chip.appendChild(remove);
                         chipContainer.appendChild(chip);
                     });
                     hiddenInput.value = tags.join(',');

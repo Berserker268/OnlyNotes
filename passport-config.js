@@ -1,10 +1,9 @@
-const passport = require('passport')
 const localStrategy = require('passport-local').Strategy
 const bcrypt = require('bcrypt')
 
 function initialize(passport, db){
     const authenticateUser = async (email, password, done) =>{
-        db.query("SELECT * FROM user WHERE email = ?", [email], async (err,result) =>{
+        db.query("SELECT user_id, role, status, password FROM user WHERE email = ?", [email], async (err,result) =>{
             if(err) return done(err);
             if (result.length === 0) {
                 return done(null, false, {message: 'No user with this email'})
@@ -25,8 +24,9 @@ function initialize(passport, db){
     authenticateUser))
     passport.serializeUser((user, done) => done(null, user.user_id))
     passport.deserializeUser((user_id, done) => {
-        db.query("SELECT * FROM user where user_id = ?", [user_id], (err,result) =>{
-            return done (err, result[0])
+        db.query("SELECT user_id, name, email, role, points, rank_level FROM user WHERE user_id = ? AND status = 'active'", [user_id], (err,result) =>{
+            if (err) return done(err)
+            return done(null, result[0] || false)
         })
     })
 }
